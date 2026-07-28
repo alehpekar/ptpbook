@@ -42,8 +42,11 @@ actually behave, how to prompt them, and how to put them to work on
 IaC, CI/CD, observability, incidents, security, and documentation
 without losing the engineering discipline that keeps production up.
 
-Available on Amazon in paperback, hardcover, and Kindle editions:
-[amazon.com/dp/B0HBCH7RSV](https://www.amazon.com/dp/B0HBCH7RSV)
+Available on Amazon:
+
+- [Paperback](https://www.amazon.com/dp/B0HBSVLSCS)
+- [Hardcover](https://www.amazon.com/dp/B0HBSNMQD2)
+- [Kindle](https://www.amazon.com/dp/B0HBCH7RSV)
 
 Find the author on LinkedIn: [linkedin.com/in/alehpekar](https://www.linkedin.com/in/alehpekar)
 
