@@ -34,6 +34,15 @@ them in version control next to the code they govern.
 The book explains the reasoning behind every file here. The materials
 travel fine without it, but they were written to be read with it.
 
+## The back cover
+
+Saw the terminal on the back cover? The command is real. Clone the
+repository and run it:
+
+```
+./publi.sh --isbn
+```
+
 ## About the book
 
 Written by a DevOps practitioner with sixteen years across sysadmin
