@@ -70,8 +70,10 @@ for the function to do its job, which is reading from
 one specific S3 bucket and writing to one specific
 DynamoDB table. Show me the IAM policy I should use,
 and explain which permissions you removed and why. Use
-Terraform syntax. Output: the policy resource only, no
+Terraform syntax. Code: the policy resource only, no
 surrounding wrapper.
+
+[module follows]
 ```
 
 ### Structured output for pipelines (chapter 5)
