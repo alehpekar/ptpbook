@@ -9,9 +9,9 @@ description: Verify a Helios production deploy went
 
 Run the steps in order. Stop at the first FAIL.
 
-1. Rollout: `kubectl rollout status
-   deploy/<service> -n prod`. Anything but success
-   within 5 minutes is FAIL.
+1. Rollout: `aws ecs wait services-stable
+   --cluster hel-prod-shared --services <service>`.
+   A timeout or an old task definition is FAIL.
 2. Errors: query Prometheus for the service 5xx
    rate, last 15 minutes vs the 30 minutes before
    the deploy. A rise above 20% is FAIL.

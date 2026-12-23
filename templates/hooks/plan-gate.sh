@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Blocks 'terraform apply' unless a plan file
-# exists, is newer than nothing, and a human marked
-# it reviewed. Exit code 2 blocks the call; whatever
-# we print to stderr goes back to the agent.
+# Blocks 'terraform apply' unless a human marked the
+# current plan file reviewed. Exit code 2 blocks the
+# call; stderr goes back to the agent.
 
 cmd=$(jq -r '.tool_input.command // empty')
 
 case "$cmd" in
+  *.plan-reviewed*)
+    echo "Blocked: a human signs, not you." >&2
+    exit 2 ;;
   *terraform*apply*) ;;    # the command we care about
   *) exit 0 ;;             # all else passes through
 esac
