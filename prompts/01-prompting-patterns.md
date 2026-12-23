@@ -106,7 +106,7 @@ exactly as it is.
 
 ### Visible reasoning (chapter 6)
 
-Reach for this when you want to check the model's steps as well as its answer, especially on smaller models.
+Reach for this on a local model, when you want to check its steps as well as its answer.
 
 ```
 Before producing the final answer, show me your
