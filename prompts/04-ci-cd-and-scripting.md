@@ -15,8 +15,8 @@ support (3.11, 3.12, 3.13).
 
 Conventions:
 - All workflows use the .github/workflows/ directory
-  and the naming convention <action>.yml (build.yml,
-  test.yml, deploy.yml).
+  and the naming convention <service>.yml, one file
+  per service (payments-api.yml, api-gateway.yml).
 - We pin GitHub Actions by SHA, not by tag.
 - We use OIDC for AWS auth, no long-lived credentials.
 - The deploy step always runs against staging first,
@@ -28,8 +28,8 @@ Task: Write a GitHub Actions workflow for a new
 service called events-processor. It should:
 - Lint with ruff.
 - Run pytest with coverage, fail under 80%.
-- Build a container image and push to our ECR registry
-  hel-prod-ecr.
+- Build a container image and push to ECR repository
+  hel-prod-events-processor-images.
 - Tag the image with the commit SHA and 'latest' on
   main.
 - Trigger a Terraform apply against the
@@ -55,8 +55,8 @@ Reach for this when a Bash script outgrows itself. Name the target idioms, and p
 Translate this Bash script to Python 3.12. Use
 argparse for the CLI, pathlib for paths,
 subprocess.run with check=True for external commands,
-and logging instead of echo. Keep the same flags and
-the same exit codes: other scripts call this one and
+and logging for errors. Keep the same flags, stdout,
+and exit codes: other scripts call this one and
 depend on them. Fail fast; no bare except.
 
 [script follows]
@@ -69,7 +69,7 @@ Reach for this when a run goes red and the log is long. Ask for the cause and th
 ```
 Here is the failed CI log from our staging deploy.
 Read it. Tell me what likely failed, why, and what to
-look at next. Cite the line numbers in your reasoning.
+look at next. Quote the log lines behind each claim.
 ```
 
 ### Write a helper script with the rails on (chapter 12)
