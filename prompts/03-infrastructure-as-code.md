@@ -29,25 +29,25 @@ background-job service called events-processor.
 Requirements:
 - ECS Fargate task definition. CPU: 512. Memory: 1024.
 - IAM role and policy: read from SQS queue
-  events-processor-input, write to S3 bucket
+  hel-prod-events-processor-input, write to S3 bucket
   hel-prod-events-processor-output (one prefix:
   outputs/), publish failures to SQS dead-letter queue
-  events-processor-dlq, write metrics under custom
+  hel-prod-events-processor-dlq, put metrics in custom
   namespace Helios/EventsProcessor.
 - SQS queues: input (visibility timeout 90s, max
   receives 3 before going to DLQ), DLQ (retention 14
   days).
 - S3 bucket for outputs as described above. Lifecycle:
-  move to STANDARD_IA after 30 days, expire after 365.
+  STANDARD_IA at 30 days, delete all versions at 365.
 - CloudWatch alarms:
   - DLQ message count > 0 for 5 min => alarm to our
     existing SNS topic hel-prod-alerts.
-  - ECS task failure count > 0 over 5 min => same SNS
+  - ECS task failures (EventBridge rule) => same SNS
     topic.
 
 Constraints:
-- No wildcards in IAM. Spell out actions and resource
-  ARNs.
+- No wildcards in IAM unless AWS allows nothing else.
+  Spell out actions and resource ARNs.
 - No comments in the code unless they explain a
   non-obvious decision.
 - One file per resource type, in a directory called

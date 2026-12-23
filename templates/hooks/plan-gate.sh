@@ -9,7 +9,7 @@ case "$cmd" in
   *.plan-reviewed*)
     echo "Blocked: a human signs, not you." >&2
     exit 2 ;;
-  *terraform*apply*) ;;    # the command we care about
+  *terraform*apply*|*tofu*apply*) ;;  # what we gate
   *) exit 0 ;;             # all else passes through
 esac
 
