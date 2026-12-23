@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Blocks 'terraform apply' unless a human marked the
 # current plan file reviewed. Exit code 2 blocks the
-# call; stderr goes back to the agent.
+# call; stderr goes back to the agent. Needs chmod +x.
 
 cmd=$(jq -r '.tool_input.command // empty')
 

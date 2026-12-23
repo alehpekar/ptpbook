@@ -9,8 +9,8 @@ Around 40 ECS services. Changes here reach production.
 ## Conventions
 - Terraform AWS provider pinned ~> 5.0. One resource
   type per file.
-- Naming: hel-{env}-{service}. Every resource carries
-  the tags Owner, Env, DataClass.
+- Names: hel-<env>-<service>-<resource>. Tags: Owner,
+  CostCenter, Environment, Service, ManagedBy.
 - Python tooling: uv for dependencies, ruff for
   linting, pytest with coverage failing under 80%.
 - GitHub Actions are pinned by commit SHA and
