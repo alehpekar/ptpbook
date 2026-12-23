@@ -14,9 +14,9 @@ Data classes:
 - Class 2, internal: our code, our configs, logs
   after scrubbing. Approved cloud tools with
   enterprise terms, or the internal box.
-- Class 3, sensitive: customer data, secrets,
-  incident payloads, anything regulated. Internal
-  box only. No exceptions at 3 a.m.
+- Class 3, sensitive: customer data, incident
+  payloads, anything regulated. Internal box only.
+  No exceptions at 3 a.m.
 
 Always, whatever the class:
 - No credentials in prompts. Scrub before pasting:
