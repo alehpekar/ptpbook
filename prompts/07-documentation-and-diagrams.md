@@ -40,7 +40,7 @@ Reach for this when you need an architecture picture that won't rot. Generate it
 ```
 Read this docker-compose.yml. Generate a Mermaid
 flowchart of the services and their dependencies: an
-arrow from each service to what it depends_on, labeled
-with the port where one is published. Output only the
+arrow from each service to what it depends_on. Put the
+published port, if any, in the box. Output only the
 Mermaid code.
 ```
