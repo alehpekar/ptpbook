@@ -10,7 +10,7 @@ than 100 MB under /var/log and prints their size and
 path, sorted from largest to smallest.
 ```
 
-Then step off the well-trodden path and watch the confidence stay while the reliability drops:
+Then step off the well-trodden path. The command looks just as finished, but now it rests on guesses, so read what the model says it assumed:
 
 ```
 Now do the same thing, but the file system is some

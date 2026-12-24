@@ -20,4 +20,6 @@ repository, the script to `.claude/hooks/plan-gate.sh`). Start the agent
 in that directory, or the hook doesn't load. The script needs `jq` and
 reads the command from `.tool_input.command` in the JSON on stdin. Other
 agents have equivalents, some with other field names: adapt the `jq`
-line, then test the hook once before you trust it.
+line, then test the hook once before you trust it. Put `tfplan` and
+`.plan-reviewed` in `.gitignore`: a plan file can hold secrets in plain
+text.

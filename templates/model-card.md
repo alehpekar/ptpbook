@@ -4,7 +4,7 @@ Endpoint: https://models.internal/v1
 (OpenAI-compatible, SSO token)
 Owner: platform team, #ai-platform
 Logging: prompts and responses kept 90 days;
-auditors can read them.
+auditors can read them. Data classes: AI policy.
 
 | Model | Pinned | Data (max) | Use it for |
 |---|---|---|---|

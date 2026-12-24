@@ -24,5 +24,5 @@ On FAIL: do not roll back on your own. Post the
 failing step and its numbers to #deploys, tag the
 deploy author, and stop.
 
-Report as one line per step: PASS or FAIL, plus the
-number that decided it.
+Report one line per step: PASS, FAIL or NOT CHECKED,
+with the number or reason. NOT CHECKED is not clean.

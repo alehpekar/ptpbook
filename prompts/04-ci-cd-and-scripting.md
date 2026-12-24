@@ -2,7 +2,7 @@
 
 ### Generate a pipeline (chapter 12)
 
-Reach for this when a new service needs the same pipeline shape as the rest. Give it the stack, the conventions, and the reusable pieces it must call rather than reinvent.
+Reach for this when a new service needs the same pipeline shape as the rest. Give it the stack, the conventions, and the reusable pieces it must call rather than reinvent. Paste the reusable workflow file too, or the model makes up its inputs.
 
 ```
 Context: Helios. AWS deployment via Terraform.
