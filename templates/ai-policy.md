@@ -1,7 +1,7 @@
 # AI tools at [COMPANY]: the one page
 
 Approved tools (these, not personal accounts):
-- [chat + agent vendor, team plan]: company
+- [chat + agent vendor, enterprise terms]: company
   workspace. Chat, IDE, terminal.
 - [internal model box]: https://models.internal.
   Everything, incl. Class 3.

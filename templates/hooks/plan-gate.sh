@@ -3,13 +3,13 @@
 # current plan file reviewed. Exit code 2 blocks the
 # call; stderr goes back to the agent. Needs chmod +x.
 
-cmd=$(jq -r '.tool_input.command // empty')
+cmd=$(jq -r '.tool_input.command // empty') || exit 2
 
 case "$cmd" in
   *.plan-reviewed*)
-    echo "Blocked: a human signs, not you." >&2
+    echo "Blocked: a human signs. Ask one." >&2
     exit 2 ;;
-  *terraform*apply*|*tofu*apply*) ;;  # what we gate
+  *terraform*apply*|*tofu*apply*|*" destroy"*) ;;
   *) exit 0 ;;             # all else passes through
 esac
 
@@ -28,9 +28,9 @@ if [[ ! -f "$marker" || "$plan" -nt "$marker" ]]; then
   exit 2
 fi
 
-if [[ "$cmd" != *"$plan"* ]]; then
-  echo "Blocked: apply must use the reviewed" >&2
-  echo "plan file: terraform apply $plan" >&2
+if [[ ! $cmd =~ ^[a-z]+" apply $plan"$ ]]; then
+  echo "Blocked: apply the reviewed plan file," >&2
+  echo "exactly: terraform apply $plan" >&2
   exit 2
 fi
 

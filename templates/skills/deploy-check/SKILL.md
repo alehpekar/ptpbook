@@ -13,7 +13,7 @@ Run the steps in order. Stop at the first FAIL.
    --cluster hel-prod-shared --services <service>`.
    A timeout or an old task definition is FAIL.
 2. Errors: query Prometheus for the service 5xx
-   rate, last 15 minutes vs the 30 minutes before
+   rate, 15 minutes after vs the 30 minutes before
    the deploy. A rise above 20% is FAIL.
 3. Latency: the same comparison for p95. A rise
    above 25% is FAIL.
